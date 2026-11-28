@@ -1,0 +1,14 @@
+services:
+  english_web:
+    image: node:20-alpine
+    container_name: english_learning_web
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: sh -c "npm install --omit=dev && node server.js"
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:3001:3001"
+    mem_limit: 128m
+    restart: unless-stopped

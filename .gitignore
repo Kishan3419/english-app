@@ -1,0 +1,7 @@
+@"
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+"@ | Set-Content -Path .\.gitignore -Encoding utf8

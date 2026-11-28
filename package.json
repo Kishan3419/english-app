@@ -1,0 +1,8 @@
+{
+  "name": "english-learning-saas",
+  "version": "1.0.0",
+  "main": "server.js",
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

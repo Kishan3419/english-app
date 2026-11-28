@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Epic English — Daily Practice, Quizzes & Word Games</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card-flip { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-flip:hover { transform: translateY(-2px); }
+    .selected-tile { border-color: #4f46e5; background-color: #eef2ff; transform: scale(1.02); }
+    .matched-tile { opacity: 0.35; pointer-events: none; background-color: #dcfce7; border-color: #22c55e; }
+    .wrong-tile { border-color: #ef4444; background-color: #fef2f2; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans">
+
+  <!-- Top Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2 cursor-pointer" onclick="navigate('home')">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-lg">E</div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-slate-900">EpicEnglish</span>
+          <span class="hidden sm:inline-block text-xs bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full ml-1 font-medium">Daily Lab</span>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2 text-sm font-medium">
+        <button onclick="navigate('lessons')" data-nav="lessons" class="nav-btn px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600">Lessons</button>
+        <button onclick="navigate('quiz')" data-nav="quiz" class="nav-btn px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600">Quiz</button>
+        <button onclick="navigate('game')" data-nav="game" class="nav-btn px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600">Word Game</button>
+        <button onclick="navigate('tracker')" data-nav="tracker" class="nav-btn px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center gap-1.5">
+          <span>Tracker</span>
+          <span id="nav-streak" class="bg-amber-100 text-amber-800 text-xs px-1.5 py-0.5 rounded-full font-bold">0🔥</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+
+    <!-- VIEW 1: LANDING / HOME -->
+    <section id="view-home" class="view-section space-y-8">
+      <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl p-6 sm:p-10 text-white shadow-lg">
+        <div class="max-w-2xl space-y-4">
+          <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+            Saw our Reel or Short? Start here
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+            Master Everyday & Exam English in 5 Minutes a Day.
+          </h1>
+          <p class="text-indigo-100 text-base sm:text-lg">
+            Practice real-world speaking phrases, test your vocabulary, beat the 60-second word match, and track your weak words automatically—no signup required.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="navigate('quiz')" class="bg-white text-indigo-700 font-bold px-6 py-3 rounded-xl shadow hover:bg-indigo-50 transition">
+              Take 10-Word Quick Test →
+            </button>
+            <button onclick="navigate('game')" class="bg-indigo-500/40 border border-white/30 text-white font-semibold px-6 py-3 rounded-xl hover:bg-indigo-500/60 transition">
+              Play Speed Match
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Feature Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="navigate('lessons')" class="bg-white p-5 rounded-xl border border-slate-200 cursor-pointer card-flip">
+          <div class="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xl mb-3">📚</div>
+          <h3 class="font-bold text-slate-900">Structured Lessons</h3>
+          <p class="text-sm text-slate-500 mt-1">Vocabulary, Verb Forms, Basic → Advanced & Speaking Drills with audio.</p>
+        </div>
+
+        <div onclick="navigate('quiz')" class="bg-white p-5 rounded-xl border border-slate-200 cursor-pointer card-flip">
+          <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xl mb-3">🎯</div>
+          <h3 class="font-bold text-slate-900">Adaptive Quiz</h3>
+          <p class="text-sm text-slate-500 mt-1">10-question exam & daily drills. Missed words save to your revision list.</p>
+        </div>
+
+        <div onclick="navigate('game')" class="bg-white p-5 rounded-xl border border-slate-200 cursor-pointer card-flip">
+          <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-xl mb-3">⚡</div>
+          <h3 class="font-bold text-slate-900">60s Word Match</h3>
+          <p class="text-sm text-slate-500 mt-1">Pair words with meanings against the clock to build instant recall.</p>
+        </div>
+
+        <div onclick="navigate('tracker')" class="bg-white p-5 rounded-xl border border-slate-200 cursor-pointer card-flip">
+          <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-xl mb-3">📈</div>
+          <h3 class="font-bold text-slate-900">Progress Tracker</h3>
+          <p class="text-sm text-slate-500 mt-1">Monitor your daily streak, mastered words, and weak-word deck.</p>
+        </div>
+      </div>
+
+      <!-- Pro / Coaching Center Banner (Monetization Ready) -->
+      <div class="bg-white border border-slate-200 rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Exam & Interview Pack</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-0.5">Preparing for SSC, Banking, IELTS, or Job Interviews?</h3>
+          <p class="text-sm text-slate-600">Unlock 500+ curated PDF worksheets, full weak-word flashcards, and ad-free mock tests for ₹99/month.</p>
+        </div>
+        <button onclick="openProModal()" class="shrink-0 bg-slate-900 text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-slate-800 transition">
+          View Pro Pack
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LESSONS PAGE -->
+    <section id="view-lessons" class="view-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Interactive Lessons</h2>
+          <p class="text-sm text-slate-500">Click the speaker icon to hear pronunciation. Mark words as learned to update your tracker.</p>
+        </div>
+        <button onclick="loadLessons(currentLessonType)" class="text-sm bg-indigo-50 text-indigo-700 font-semibold px-4 py-2 rounded-lg hover:bg-indigo-100 self-start">
+          ↻ Load Fresh Batch
+        </button>
+      </div>
+
+      <!-- Category Tabs matching your PostgreSQL tables -->
+      <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+        <button onclick="loadLessons('vocabulary')" data-tab="vocabulary" class="lesson-tab px-3.5 py-1.5 rounded-full text-sm font-medium bg-indigo-600 text-white">Vocabulary</button>
+        <button onclick="loadLessons('speaking_practice')" data-tab="speaking_practice" class="lesson-tab px-3.5 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700">Speaking Practice</button>
+        <button onclick="loadLessons('basic_advance')" data-tab="basic_advance" class="lesson-tab px-3.5 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700">Basic → Advanced</button>
+        <button onclick="loadLessons('verb_forms')" data-tab="verb_forms" class="lesson-tab px-3.5 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700">Verb Forms (V1-V5)</button>
+        <button onclick="loadLessons('synonyms_antonyms')" data-tab="synonyms_antonyms" class="lesson-tab px-3.5 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700">Synonyms & Antonyms</button>
+        <button onclick="loadLessons('today_yesterday')" data-tab="today_yesterday" class="lesson-tab px-3.5 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700">Today vs Yesterday</button>
+      </div>
+
+      <div id="lessons-container" class="grid md:grid-cols-2 gap-4">
+        <div class="col-span-full text-center py-12 text-slate-400">Loading lessons from database...</div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUIZ PAGE -->
+    <section id="view-quiz" class="view-section hidden max-w-2xl mx-auto space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Vocabulary & Meaning Quiz</h2>
+          <p class="text-sm text-slate-500">10 questions • Wrong answers automatically go to your Weak Words list</p>
+        </div>
+        <span id="quiz-progress-badge" class="bg-indigo-100 text-indigo-800 font-bold text-sm px-3 py-1 rounded-full">1 / 10</span>
+      </div>
+
+      <div id="quiz-box" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="text-center py-10 text-slate-400">Preparing questions...</div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: WORD GAME PAGE (60-Second Speed Match) -->
+    <section id="view-game" class="view-section hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">⚡ 60-Second Word Match</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Tap a word on the left, then tap its matching meaning on the right.</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-center">
+            <div class="text-xs text-slate-400 uppercase font-bold">Time</div>
+            <div id="game-timer" class="text-xl font-extrabold text-indigo-600">60s</div>
+          </div>
+          <div class="text-center">
+            <div class="text-xs text-slate-400 uppercase font-bold">Score</div>
+            <div id="game-score" class="text-xl font-extrabold text-emerald-600">0</div>
+          </div>
+          <button onclick="startGame()" class="bg-indigo-600 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-indigo-700">
+            New Round
+          </button>
+        </div>
+      </div>
+
+      <div id="game-board" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2.5" id="game-words-col"></div>
+        <div class="space-y-2.5" id="game-meanings-col"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TRACKER DASHBOARD -->
+    <section id="view-tracker" class="view-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Your Learning Dashboard</h2>
+          <p class="text-sm text-slate-500">Saved locally in your browser. Practice daily to keep your streak alive.</p>
+        </div>
+        <button onclick="shareScoreCard()" class="bg-emerald-600 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-emerald-700 self-start">
+          Share My Progress Card
+        </button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <div class="text-xs font-bold uppercase text-slate-400">Daily Streak</div>
+          <div id="stat-streak" class="text-3xl font-extrabold text-amber-500 mt-1">0 Days</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <div class="text-xs font-bold uppercase text-slate-400">Words Mastered</div>
+          <div id="stat-mastered" class="text-3xl font-extrabold text-indigo-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <div class="text-xs font-bold uppercase text-slate-400">Quizzes Completed</div>
+          <div id="stat-quizzes" class="text-3xl font-extrabold text-slate-800 mt-1">0</div>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <div class="text-xs font-bold uppercase text-slate-400">Best Game Score</div>
+          <div id="stat-best-game" class="text-3xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Weak Words Revision Deck -->
+      <div class="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Weak Words to Revise (<span id="weak-count">0</span>)</h3>
+            <p class="text-xs text-slate-500">Words you missed during quizzes appear here until you mark them mastered.</p>
+          </div>
+          <button onclick="clearWeakWords()" class="text-xs text-rose-600 hover:underline">Clear List</button>
+        </div>
+        <div id="weak-words-list" class="divide-y divide-slate-100">
+          <p class="text-sm text-slate-400 py-4">No weak words yet! Take a quiz to test yourself.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <div>© 2026 EpicEnglish • Hosted at learning.epic-morse.store</div>
+      <div>Dictionary data powered by Open English WordNet (CC BY 4.0) & curated lessons.</div>
+    </div>
+  </footer>
+
+  <!-- Pro Pack UPI Modal -->
+  <div id="pro-modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="text-xl font-bold text-slate-900">Exam & Interview Pro Pack</h3>
+        <button onclick="closeProModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-sm text-slate-600">Get instant access to 500+ exam-level vocabulary worksheets, full PDF answer keys, and unlimited mock tests.</p>
+      <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+        <div class="text-2xl font-extrabold text-indigo-700">₹99 <span class="text-xs font-normal text-indigo-600">/ 30 days</span></div>
+        <p class="text-xs text-indigo-800 mt-1">Pay via UPI and send screenshot on WhatsApp for instant activation code.</p>
+      </div>
+      <button onclick="closeProModal()" class="w-full bg-indigo-600 text-white font-semibold py-2.5 rounded-xl hover:bg-indigo-700">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // STATE & LOCAL STORAGE TRACKER
+    // ==========================================
+    const STORAGE_KEY = 'epic_english_tracker_v1';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      streak: 0,
+      lastActiveDate: null,
+      masteredWords: [],
+      weakWords: [], // { word, meaning }
+      quizzesCompleted: 0,
+      bestGameScore: 0
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateTrackerUI();
+    }
+
+    function recordDailyActivity() {
+      const today = new Date().toISOString().split('T')[0];
+      if (state.lastActiveDate === today) return;
+
+      const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+      if (state.lastActiveDate === yesterday) {
+        state.streak += 1;
+      } else {
+        state.streak = 1;
+      }
+      state.lastActiveDate = today;
+      saveState();
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // ==========================================
+    // NAVIGATION ROUTER
+    // ==========================================
+    let currentLessonType = 'vocabulary';
+
+    function navigate(view) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-50', 'text-indigo-700');
+        if (btn.dataset.nav === view) btn.classList.add('bg-indigo-50', 'text-indigo-700');
+      });
+
+      if (view === 'lessons') loadLessons(currentLessonType);
+      if (view === 'quiz') initQuiz();
+      if (view === 'game') startGame();
+      if (view === 'tracker') updateTrackerUI();
+    }
+
+    // ==========================================
+    // 1. LESSONS MODULE
+    // ==========================================
+    async function loadLessons(type) {
+      currentLessonType = type;
+      document.querySelectorAll('.lesson-tab').forEach(tab => {
+        if (tab.dataset.tab === type) {
+          tab.className = 'lesson-tab px-3.5 py-1.5 rounded-full text-sm font-medium bg-indigo-600 text-white';
+        } else {
+          tab.className = 'lesson-tab px-3.5 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50';
+        }
+      });
+
+      const container = document.getElementById('lessons-container');
+      container.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">Loading ${type.replace('_', ' ')}...</div>`;
+
+      try {
+        const res = await fetch(`/api/lessons?type=${type}`);
+        const data = await res.json();
+        recordDailyActivity();
+
+        if (!data.items || data.items.length === 0) {
+          container.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500">No active items found in this table yet.</div>`;
+          return;
+        }
+
+        container.innerHTML = data.items.map(item => renderLessonCard(type, item)).join('');
+      } catch (e) {
+        container.innerHTML = `<div class="col-span-full text-center py-12 text-rose-500">Failed to load lessons. Check server connection.</div>`;
+      }
+    }
+
+    function renderLessonCard(type, item) {
+      if (type === 'vocabulary') {
+        const isMastered = state.masteredWords.includes(item.word);
+        return `
+          <div class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg font-bold text-slate-900 capitalize">${item.word}</h3>
+                  <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${item.pos || 'word'}</span>
+                </div>
+                <button onclick="speakText('${item.word.replace(/'/g, "\\'")}')" class="p-1.5 rounded-lg hover:bg-indigo-50 text-indigo-600" title="Listen">🔊</button>
+              </div>
+              <p class="text-sm text-slate-700 font-medium mt-2">${item.meaning}</p>
+              <p class="text-xs text-slate-500 italic mt-1.5">"${item.example}"</p>
+            </div>
+            <button onclick="toggleMastered('${item.word.replace(/'/g, "\\'")}', this)" class="text-xs font-semibold py-1.5 px-3 rounded-lg border ${isMastered ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'border-slate-200 text-slate-600 hover:bg-slate-50'} self-start">
+              ${isMastered ? '✓ Mastered' : '+ Mark as Mastered'}
+            </button>
+          </div>`;
+      }
+
+      if (type === 'speaking_practice') {
+        return `
+          <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2.5">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded">${item.topic}</span>
+              <button onclick="speakText('${item.say_this.replace(/'/g, "\\'")}')" class="text-indigo-600 hover:bg-indigo-50 p-1.5 rounded-lg">🔊</button>
+            </div>
+            <p class="text-xs text-slate-500"><strong>Situation:</strong> ${item.situation}</p>
+            <div class="bg-emerald-50/70 border border-emerald-100 p-3 rounded-lg">
+              <div class="text-[11px] font-bold text-emerald-700 uppercase">Say This</div>
+              <div class="text-sm font-semibold text-slate-900">"${item.say_this}"</div>
+            </div>
+            <div class="text-xs text-slate-600"><strong>Alternative:</strong> "${item.also_say}"</div>
+          </div>`;
+      }
+
+      if (type === 'basic_advance') {
+        return `
+          <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-sm line-through text-slate-400">${item.basic}</span>
+                <span class="text-slate-400">→</span>
+                <span class="text-lg font-bold text-indigo-700">${item.advanced_word}</span>
+              </div>
+              <button onclick="speakText('${item.advanced_word.replace(/'/g, "\\'")}')" class="text-indigo-600 p-1.5 rounded-lg hover:bg-indigo-50">🔊</button>
+            </div>
+            <p class="text-xs text-slate-600 italic">"${item.example}"</p>
+          </div>`;
+      }
+
+      if (type === 'verb_forms') {
+        return `
+          <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-lg font-bold text-slate-900 capitalize">${item.v1}</h3>
+              <span class="text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-600">${item.verb_type || 'verb'}</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 text-center pt-1">
+              <div class="bg-slate-50 p-2 rounded"><div class="text-[10px] text-slate-400">V2 (Past)</div><div class="text-xs font-bold">${item.v2}</div></div>
+              <div class="bg-slate-50 p-2 rounded"><div class="text-[10px] text-slate-400">V3 (Part.)</div><div class="text-xs font-bold">${item.v3}</div></div>
+              <div class="bg-slate-50 p-2 rounded"><div class="text-[10px] text-slate-400">V4 (-ing)</div><div class="text-xs font-bold">${item.v4}</div></div>
+              <div class="bg-slate-50 p-2 rounded"><div class="text-[10px] text-slate-400">V5 (-s)</div><div class="text-xs font-bold">${item.v5}</div></div>
+            </div>
+          </div>`;
+      }
+
+      if (type === 'synonyms_antonyms') {
+        return `
+          <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex justify-between items-center">
+              <h3 class="text-lg font-bold text-slate-900 capitalize">${item.word}</h3>
+              <button onclick="speakText('${item.word.replace(/'/g, "\\'")}')" class="text-indigo-600 p-1.5">🔊</button>
+            </div>
+            <div class="flex gap-3 text-xs pt-1">
+              <span class="bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-md font-medium">Synonym: <strong>${item.synonym}</strong></span>
+              <span class="bg-rose-50 text-rose-700 px-2.5 py-1 rounded-md font-medium">Antonym: <strong>${item.antonym}</strong></span>
+            </div>
+          </div>`;
+      }
+
+      if (type === 'today_yesterday') {
+        return `
+          <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+            <div class="text-xs"><span class="font-bold text-indigo-600">Today:</span> ${item.today_sentence}</div>
+            <div class="text-xs"><span class="font-bold text-amber-600">Yesterday:</span> ${item.yesterday_sentence}</div>
+          </div>`;
+      }
+    }
+
+    function toggleMastered(word, btn) {
+      if (state.masteredWords.includes(word)) {
+        state.masteredWords = state.masteredWords.filter(w => w !== word);
+        btn.textContent = '+ Mark as Mastered';
+        btn.className = 'text-xs font-semibold py-1.5 px-3 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 self-start';
+      } else {
+        state.masteredWords.push(word);
+        state.weakWords = state.weakWords.filter(w => w.word !== word);
+        btn.textContent = '✓ Mastered';
+        btn.className = 'text-xs font-semibold py-1.5 px-3 rounded-lg border bg-emerald-50 border-emerald-200 text-emerald-700 self-start';
+      }
+      saveState();
+    }
+
+    // ==========================================
+    // 2. QUIZ MODULE
+    // ==========================================
+    let quizQuestions = [];
+    let currentQIndex = 0;
+    let quizScore = 0;
+
+    async function initQuiz() {
+      const box = document.getElementById('quiz-box');
+      box.innerHTML = `<div class="text-center py-10 text-slate-400">Generating fresh 10-question test...</div>`;
+
+      try {
+        const res = await fetch('/api/quiz');
+        const data = await res.json();
+        const pool = data.pool;
+
+        if (!pool || pool.length < 15) {
+          box.innerHTML = `<div class="text-center py-10 text-rose-500">Not enough words in database to build a quiz.</div>`;
+          return;
+        }
+
+        // Build 10 questions with 3 random distractors each
+        quizQuestions = pool.slice(0, 10).map((target, idx) => {
+          const distractors = pool
+            .filter((_, i) => i !== idx)
+            .sort(() => 0.5 - Math.random())
+            .slice(0, 3)
+            .map(d => d.meaning);
+
+          const options = [...distractors, target.meaning].sort(() => 0.5 - Math.random());
+          return { ...target, options };
+        });
+
+        currentQIndex = 0;
+        quizScore = 0;
+        renderQuizQuestion();
+      } catch (e) {
+        box.innerHTML = `<div class="text-center py-10 text-rose-500">Error loading quiz.</div>`;
+      }
+    }
+
+    function renderQuizQuestion() {
+      const box = document.getElementById('quiz-box');
+      const badge = document.getElementById('quiz-progress-badge');
+
+      if (currentQIndex >= quizQuestions.length) {
+        state.quizzesCompleted += 1;
+        recordDailyActivity();
+        saveState();
+
+        box.innerHTML = `
+          <div class="text-center space-y-4 py-4">
+            <div class="text-4xl">🎉</div>
+            <h3 class="text-2xl font-extrabold text-slate-900">Quiz Complete!</h3>
+            <p class="text-lg text-slate-600">You scored <span class="font-bold text-indigo-600">${quizScore} / ${quizQuestions.length}</span></p>
+            <p class="text-xs text-slate-500">Any missed words have been saved to your Tracker for revision.</p>
+            <div class="pt-4 flex justify-center gap-3">
+              <button onclick="initQuiz()" class="bg-indigo-600 text-white font-semibold px-5 py-2.5 rounded-xl hover:bg-indigo-700">Take Another Test</button>
+              <button onclick="navigate('tracker')" class="bg-slate-100 text-slate-800 font-semibold px-5 py-2.5 rounded-xl hover:bg-slate-200">View Weak Words</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const q = quizQuestions[currentQIndex];
+      badge.textContent = `${currentQIndex + 1} / ${quizQuestions.length}`;
+
+      box.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <span class="text-xs uppercase font-bold tracking-wider text-indigo-600">Select the correct meaning</span>
+            <div class="flex items-center gap-3 mt-1">
+              <h3 class="text-3xl font-extrabold text-slate-900 capitalize">${q.word}</h3>
+              <button onclick="speakText('${q.word.replace(/'/g, "\\'")}')" class="text-indigo-600 hover:bg-indigo-50 p-2 rounded-lg">🔊</button>
+            </div>
+          </div>
+          <div class="space-y-2.5" id="quiz-options">
+            ${q.options.map(opt => `
+              <button onclick="handleQuizAnswer(this, '${opt.replace(/'/g, "\\'")}', '${q.meaning.replace(/'/g, "\\'")}')" 
+                class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-sm font-medium transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-feedback" class="hidden pt-2"></div>
+        </div>`;
+    }
+
+    function handleQuizAnswer(btn, selected, correct) {
+      const buttons = document.querySelectorAll('#quiz-options button');
+      buttons.forEach(b => b.disabled = true);
+
+      const q = quizQuestions[currentQIndex];
+      const isCorrect = selected === correct;
+
+      if (isCorrect) {
+        quizScore += 1;
+        btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900');
+        if (!state.masteredWords.includes(q.word)) state.masteredWords.push(q.word);
+      } else {
+        btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+        buttons.forEach(b => {
+          if (b.textContent.trim() === correct) b.classList.add('bg-emerald-50', 'border-emerald-500');
+        });
+        // Save to weak words
+        if (!state.weakWords.some(w => w.word === q.word)) {
+          state.weakWords.push({ word: q.word, meaning: q.meaning });
+        }
+      }
+      saveState();
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 mb-3">
+          <strong>Example:</strong> "${q.example}"
+        </div>
+        <button onclick="nextQuizQuestion()" class="w-full bg-slate-900 text-white font-semibold py-2.5 rounded-xl hover:bg-slate-800">
+          ${currentQIndex + 1 === quizQuestions.length ? 'See Results →' : 'Next Question →'}
+        </button>`;
+    }
+
+    function nextQuizQuestion() {
+      currentQIndex += 1;
+      renderQuizQuestion();
+    }
+
+    // ==========================================
+    // 3. WORD GAME MODULE (60s Match)
+    // ==========================================
+    let gameTimerInterval = null;
+    let timeLeft = 60;
+    let gameScore = 0;
+    let selectedWordTile = null;
+    let selectedMeaningTile = null;
+    let matchedCount = 0;
+
+    async function startGame() {
+      clearInterval(gameTimerInterval);
+      timeLeft = 60;
+      gameScore = 0;
+      matchedCount = 0;
+      selectedWordTile = null;
+      selectedMeaningTile = null;
+
+      document.getElementById('game-timer').textContent = '60s';
+      document.getElementById('game-score').textContent = '0';
+
+      const wordsCol = document.getElementById('game-words-col');
+      const meaningsCol = document.getElementById('game-meanings-col');
+      wordsCol.innerHTML = `<div class="text-sm text-slate-400">Loading board...</div>`;
+      meaningsCol.innerHTML = '';
+
+      const res = await fetch('/api/game');
+      const data = await res.json();
+      const pairs = data.pairs.slice(0, 6); // 6 pairs per board
+
+      const shuffledWords = [...pairs].sort(() => 0.5 - Math.random());
+      const shuffledMeanings = [...pairs].sort(() => 0.5 - Math.random());
+
+      wordsCol.innerHTML = shuffledWords.map(p => `
+        <button data-id="${p.id}" onclick="selectWordTile(this)" class="w-full text-left p-4 bg-white rounded-xl border-2 border-slate-200 font-bold text-slate-800 capitalize transition">
+          ${p.word}
+        </button>`).join('');
+
+      meaningsCol.innerHTML = shuffledMeanings.map(p => `
+        <button data-id="${p.id}" onclick="selectMeaningTile(this)" class="w-full text-left p-4 bg-white rounded-xl border-2 border-slate-200 text-sm text-slate-700 transition">
+          ${p.meaning}
+        </button>`).join('');
+
+      gameTimerInterval = setInterval(() => {
+        timeLeft -= 1;
+        document.getElementById('game-timer').textContent = `${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(gameTimerInterval);
+          endGame();
+        }
+      }, 1000);
+    }
+
+    function selectWordTile(el) {
+      document.querySelectorAll('#game-words-col button').forEach(b => b.classList.remove('selected-tile'));
+      el.classList.add('selected-tile');
+      selectedWordTile = el;
+      checkMatch();
+    }
+
+    function selectMeaningTile(el) {
+      document.querySelectorAll('#game-meanings-col button').forEach(b => b.classList.remove('selected-tile'));
+      el.classList.add('selected-tile');
+      selectedMeaningTile = el;
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (!selectedWordTile || !selectedMeaningTile) return;
+
+      if (selectedWordTile.dataset.id === selectedMeaningTile.dataset.id) {
+        selectedWordTile.classList.remove('selected-tile');
+        selectedMeaningTile.classList.remove('selected-tile');
+        selectedWordTile.classList.add('matched-tile');
+        selectedMeaningTile.classList.add('matched-tile');
+
+        gameScore += 10;
+        matchedCount += 1;
+        document.getElementById('game-score').textContent = gameScore;
+
+        selectedWordTile = null;
+        selectedMeaningTile = null;
+
+        if (matchedCount === 6) {
+          gameScore += 20; // Board clear bonus
+          document.getElementById('game-score').textContent = gameScore;
+          setTimeout(() => loadNextGameBoard(), 400);
+        }
+      } else {
+        const w = selectedWordTile;
+        const m = selectedMeaningTile;
+        w.classList.add('wrong-tile');
+        m.classList.add('wrong-tile');
+        selectedWordTile = null;
+        selectedMeaningTile = null;
+        setTimeout(() => {
+          w.classList.remove('selected-tile', 'wrong-tile');
+          m.classList.remove('selected-tile', 'wrong-tile');
+        }, 350);
+      }
+    }
+
+    async function loadNextGameBoard() {
+      if (timeLeft <= 0) return;
+      matchedCount = 0;
+      const res = await fetch('/api/game');
+      const data = await res.json();
+      const pairs = data.pairs.slice(0, 6);
+
+      document.getElementById('game-words-col').innerHTML = [...pairs].sort(() => 0.5 - Math.random()).map(p => `
+        <button data-id="${p.id}" onclick="selectWordTile(this)" class="w-full text-left p-4 bg-white rounded-xl border-2 border-slate-200 font-bold text-slate-800 capitalize transition">
+          ${p.word}
+        </button>`).join('');
+
+      document.getElementById('game-meanings-col').innerHTML = [...pairs].sort(() => 0.5 - Math.random()).map(p => `
+        <button data-id="${p.id}" onclick="selectMeaningTile(this)" class="w-full text-left p-4 bg-white rounded-xl border-2 border-slate-200 text-sm text-slate-700 transition">
+          ${p.meaning}
+        </button>`).join('');
+    }
+
+    function endGame() {
+      if (gameScore > state.bestGameScore) {
+        state.bestGameScore = gameScore;
+      }
+      recordDailyActivity();
+      saveState();
+      alert(`Time's up! Final Score: ${gameScore} pts`);
+    }
+
+    // ==========================================
+    // 4. TRACKER & SHARING
+    // ==========================================
+    function updateTrackerUI() {
+      document.getElementById('nav-streak').textContent = `${state.streak}🔥`;
+      document.getElementById('stat-streak').textContent = `${state.streak} Days`;
+      document.getElementById('stat-mastered').textContent = state.masteredWords.length;
+      document.getElementById('stat-quizzes').textContent = state.quizzesCompleted;
+      document.getElementById('stat-best-game').textContent = state.bestGameScore;
+      document.getElementById('weak-count').textContent = state.weakWords.length;
+
+      const list = document.getElementById('weak-words-list');
+      if (state.weakWords.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-400 py-4">No weak words right now. Great job!</p>`;
+      } else {
+        list.innerHTML = state.weakWords.map(w => `
+          <div class="py-3 flex items-center justify-between gap-4">
+            <div>
+              <div class="font-bold text-slate-900 capitalize">${w.word}</div>
+              <div class="text-xs text-slate-600">${w.meaning}</div>
+            </div>
+            <button onclick="markWeakAsLearned('${w.word.replace(/'/g, "\\'")}')" class="text-xs bg-emerald-50 text-emerald-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-emerald-100 shrink-0">
+              ✓ Learned
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function markWeakAsLearned(word) {
+      state.weakWords = state.weakWords.filter(w => w.word !== word);
+      if (!state.masteredWords.includes(word)) state.masteredWords.push(word);
+      saveState();
+    }
+
+    function clearWeakWords() {
+      state.weakWords = [];
+      saveState();
+    }
+
+    function shareScoreCard() {
+      const text = `🔥 ${state.streak}-Day English Streak!\n📚 Words Mastered: ${state.masteredWords.length}\n⚡ Best Word Match Score: ${state.bestGameScore}\n\nBeat my score at https://learning.epic-morse.store`;
+      if (navigator.share) {
+        navigator.share({ title: 'My EpicEnglish Progress', text });
+      } else {
+        navigator.clipboard.writeText(text);
+        alert('Progress card copied to clipboard! Paste it on WhatsApp or Instagram.');
+      }
+    }
+
+    function openProModal() {
+      document.getElementById('pro-modal').classList.remove('hidden');
+      document.getElementById('pro-modal').classList.add('flex');
+    }
+
+    function closeProModal() {
+      document.getElementById('pro-modal').classList.add('hidden');
+      document.getElementById('pro-modal').classList.remove('flex');
+    }
+
+    // Initialize on load
+    updateTrackerUI();
+  </script>
+</body>
+</html>
